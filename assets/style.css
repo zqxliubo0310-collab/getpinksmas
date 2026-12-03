@@ -641,8 +641,11 @@ body.home .pricing{
 }
 body.home .pricing-grid{
   display:grid;
-  grid-template-columns:minmax(0,520px);
-  justify-content:center;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+  max-width:980px;
+  margin:0 auto;
 }
 body.home .price-card{
   background:#fff;
@@ -689,3 +692,23 @@ body.home .price-buy{
   box-shadow:0 8px 20px rgba(194,24,91,.28);
 }
 body.home .price-buy:hover{color:#fff;filter:brightness(1.05)}
+
+body.home .price-card{display:flex;flex-direction:column}
+body.home .price-card .price-buy{margin-top:auto;align-self:flex-start}
+body.home .price-card-paid{
+  background:linear-gradient(160deg,#9b1848 0%,#7a1238 55%,#5c0e2c 100%);
+  box-shadow:0 18px 44px rgba(122,18,56,.28);
+}
+body.home .price-card-paid h2,
+body.home .price-card-paid .amount{color:#fff}
+body.home .price-card-paid .price-perks{color:#ffe8ef}
+body.home .price-card-paid .price-perks li:before{color:#f3d27a}
+body.home .price-card-paid .price-buy{
+  background:linear-gradient(180deg,#f6de86,#e8bf4a);
+  color:#5a3a10;
+  box-shadow:0 8px 20px rgba(90,40,10,.22);
+}
+body.home .price-card-paid .price-buy:hover{color:#5a3a10;filter:brightness(1.04)}
+@media (max-width:760px){
+  body.home .pricing-grid{grid-template-columns:1fr}
+}
