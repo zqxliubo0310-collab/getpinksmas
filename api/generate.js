@@ -38,8 +38,10 @@ const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const PRIMARY_MODEL = "bfl/flux-kontext-pro";
 const FALLBACK_MODEL = "google/gemini-2.5-flash-image";
 
-function gatewayToken() {
-  return process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || "";
+function gatewayToken(req) {
+  const header =
+    (req && (req.headers["x-vercel-oidc-token"] || req.headers["X-Vercel-Oidc-Token"])) || "";
+  return process.env.AI_GATEWAY_API_KEY || header || process.env.VERCEL_OIDC_TOKEN || "";
 }
 
 function json(res, status, body) {
@@ -198,7 +200,7 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const token = gatewayToken();
+  const token = gatewayToken(req);
   if (!token) {
     json(res, 503, {
       error:
