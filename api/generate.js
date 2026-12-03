@@ -115,11 +115,19 @@ function parseMultipart(req) {
 function friendlyGatewayError(status, raw) {
   const text = (typeof raw === "string" ? raw : JSON.stringify(raw || "")).slice(0, 800);
   const lower = text.toLowerCase();
+  if (
+    status === 402 ||
+    lower.includes("credit card") ||
+    lower.includes("credit") ||
+    lower.includes("billing") ||
+    lower.includes("payment") ||
+    lower.includes("insufficient") ||
+    lower.includes("budget")
+  ) {
+    return "The studio is connected to the image model, but AI Gateway credits are not available on this Vercel team yet. A payment method is required to use the free credit grant. Nothing was generated.";
+  }
   if (status === 401 || status === 403 || lower.includes("unauthorized") || lower.includes("oidc") || lower.includes("api key") || lower.includes("authentication")) {
     return "The studio could not authenticate with the image model. This deployment needs Vercel OIDC or an AI Gateway key.";
-  }
-  if (status === 402 || lower.includes("credit") || lower.includes("billing") || lower.includes("payment") || lower.includes("insufficient") || lower.includes("budget")) {
-    return "The image model could not run because this Vercel team does not have enough AI Gateway credits.";
   }
   if (status === 429 || lower.includes("rate")) {
     return "The image model is rate-limited right now. Please wait a moment and try again.";
@@ -284,7 +292,6 @@ module.exports = async function handler(req, res) {
         console.error("gateway primary", result.status, detail);
         json(res, result.status >= 400 ? result.status : 502, {
           error: friendlyGatewayError(result.status, result.payload),
-          detail: detail || undefined,
         });
         return;
       } else {
@@ -292,7 +299,6 @@ module.exports = async function handler(req, res) {
         console.error("gateway fallback", fallback.status, detail);
         json(res, fallback.status >= 400 ? fallback.status : 502, {
           error: friendlyGatewayError(fallback.status, fallback.payload),
-          detail: detail || undefined,
         });
         return;
       }
