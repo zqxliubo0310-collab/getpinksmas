@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="pinksmas">
+  <rect width="64" height="64" rx="16" fill="#E8467C"/>
+  <path d="M32 30c-3-6-10-8-14-4-4 4-2 11 4 13 4 1 8-1 10-4 2 3 6 5 10 4 6-2 8-9 4-13-4-4-11-2-14 4z" fill="#FFF3F6" opacity="0.95"/>
+  <circle cx="32" cy="30" r="4.2" fill="#FFF3F6"/>
+  <path d="M32 34v10" stroke="#FFF3F6" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinksmas — see your room in pink Christmas, then build the look</title>
+<meta name="description" content="Pinksmas is the pink Christmas look. Upload a photo of your room, pick a blush, Barbiecore, vintage kitsch or coquette vibe, and preview a restyle that keeps your furniture where it is.">
+<link rel="canonical" href="https://getpinksmas.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pinksmas — see your room in pink Christmas, then build the look">
+<meta property="og:description" content="Pinksmas is the pink Christmas look. Upload a photo of your room, pick a blush, Barbiecore, vintage kitsch or coquette vibe, and preview a restyle that keeps your furniture where it is.">
+<meta property="og:url" content="https://getpinksmas.com/">
+<meta property="og:image" content="https://getpinksmas.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"WebSite","name":"pinksmas","url":"https://getpinksmas.com/",
+   "description":"An independent Pinksmas guide and AI room-restyle studio."},
+  {"@type":"WebApplication","name":"Pinksmas room studio","url":"https://getpinksmas.com/",
+   "applicationCategory":"DesignApplication",
+   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+   "description":"Upload a room photo and preview a pink Christmas restyle."}
+]}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/">pink<span>smas</span></a>
+    <nav><ul>
+      <li><a href="/" class="on">Studio</a></li>
+      <li><a href="/what-is-pinksmas/">What it is</a></li>
+      <li><a href="/pink-christmas-tree/">The tree</a></li>
+      <li><a href="/pink-christmas-decor-ideas/">Decor</a></li>
+      <li><a href="/pink-christmas-nails/">Nails</a></li>
+      <li><a href="/pink-christmas-wallpaper/">Wallpapers</a></li>
+      <li><a href="/tools/pink-palette/">Palette tool</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+
+<section class="hero studio-hero" id="studio">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <p class="kicker">The Pinksmas room studio</p>
+    <h1>Pinksmas, on your actual tree.</h1>
+    <p class="lede">Upload a photo of your room. Pick a pink Christmas vibe. An image model restyles the tree and holiday decor and leaves the furniture, windows and layout alone. This is an independent site, not pinksmas.com.</p>
+    <div class="studio-shell">
+      <form class="studio-panel" id="studio-form" onsubmit="return false;">
+        <h2>1. Your room</h2>
+        <div class="drop" id="drop" role="button" tabindex="0" aria-controls="photo" aria-label="Upload a photo of your room">
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          <p><strong>Drop a photo here</strong> or click to choose one.</p>
+          <p class="hint">JPEG, PNG or WebP, resized on your device before it is sent.</p>
+          <img id="thumb" class="preview-thumb" alt="Selected room photo">
+        </div>
+        <p class="hint muted" style="margin:.9em 0 .35em;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#6b4f5b">Or try a sample room</p>
+        <div class="samples">
+          <button type="button" data-sample="/assets/img/samples/living.jpg" data-name="living.jpg">
+            <img src="/assets/img/samples/living.jpg" alt="">
+            <span>Living room</span>
+          </button>
+          <button type="button" data-sample="/assets/img/samples/mantel.jpg" data-name="mantel.jpg">
+            <img src="/assets/img/samples/mantel.jpg" alt="">
+            <span>Mantel &amp; table</span>
+          </button>
+          <button type="button" data-sample="/assets/img/samples/apartment.jpg" data-name="apartment.jpg">
+            <img src="/assets/img/samples/apartment.jpg" alt="">
+            <span>Apartment corner</span>
+          </button>
+        </div>
+
+        <h2 style="margin-top:1.4em">2. A Pinksmas vibe</h2>
+        <div class="vibes" role="group" aria-label="Pink Christmas vibe">
+          <button type="button" class="vibe" data-vibe="blush" aria-pressed="true">
+            <div class="bar" style="background:linear-gradient(90deg,#fff6f8,#f6d5dd 40%,#f3a6bc)"></div>
+            <span class="tag">Starter</span>
+            <b>Classic Blush Pink</b>
+            <small>Soft rose, cream lights, a calm tree.</small>
+          </button>
+          <button type="button" class="vibe" data-vibe="barbiecore" aria-pressed="false">
+            <div class="bar" style="background:linear-gradient(90deg,#f3a6bc,#e8467c 55%,#c2185b)"></div>
+            <b>Barbiecore Hot Pink</b>
+            <small>Gloss, magenta, a louder holiday.</small>
+          </button>
+          <button type="button" class="vibe" data-vibe="kitsch" aria-pressed="false">
+            <div class="bar" style="background:linear-gradient(90deg,#fde7ef,#f7b7c8 40%,#e8c07a)"></div>
+            <b>1950s Vintage Kitsch</b>
+            <small>Pastel pink, retro ornaments, charm.</small>
+          </button>
+          <button type="button" class="vibe" data-vibe="coquette" aria-pressed="false">
+            <div class="bar" style="background:linear-gradient(90deg,#fff,#f6d5dd 45%,#c9a24a)"></div>
+            <b>Coquette Velvet</b>
+            <small>Bows, pearls, satin and velvet ribbon.</small>
+          </button>
+        </div>
+
+        <div class="intensity">
+          <div class="row"><span>Intensity</span><span id="intensity-label">Medium</span></div>
+          <input id="intensity" type="range" min="1" max="3" step="1" value="2" aria-label="How strong the restyle should be">
+        </div>
+
+        <div class="gen-row">
+          <button type="button" class="btn" id="generate">Generate the restyle</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <p class="muted small" style="margin:.8em 0 0">Free to try on this version. No account, no credits and no checkout. If the model cannot run, you will see an honest error — not a fake pink overlay.</p>
+      </form>
+
+      <div class="studio-panel">
+        <h2>3. Before and after</h2>
+        <div class="stage" id="stage">
+          <p class="placeholder" id="stage-placeholder"><span>Your room will appear here. After a restyle, drag the slider to compare.</span></p>
+          <div class="compare" id="compare" hidden>
+            <img id="before-img" alt="Original room">
+            <div class="after-wrap" id="after-wrap">
+              <img id="after-img" alt="Pinksmas restyle">
+            </div>
+            <div class="handle" id="handle"></div>
+            <input id="compare-slider" type="range" min="0" max="100" value="50" aria-label="Compare original and restyled room" disabled>
+          </div>
+          <div class="spinner" aria-hidden="true"></div>
+        </div>
+        <div class="stage-meta" id="stage-meta" hidden>
+          <div class="tags">
+            <span class="pill" id="meta-vibe"></span>
+            <span class="pill" id="meta-intensity"></span>
+            <span class="pill" id="meta-model"></span>
+          </div>
+          <button type="button" class="btn small ghost" id="download" hidden>Download the restyle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>How the Pinksmas studio works</h2>
+  <div class="steps">
+    <div class="card step">
+      <span class="num">01</span>
+      <h3>Show the room you have</h3>
+      <p>A phone snapshot is enough. The tree does not have to be pink yet — a green tree, a bare tree, or a mantel with last year’s garland all work.</p>
+    </div>
+    <div class="card step">
+      <span class="num">02</span>
+      <h3>Choose a pink lane</h3>
+      <p>Four vibes, not a random prompt box. Soft blush, hot pink, 1950s kitsch, or coquette velvet. Intensity controls how far the restyle goes.</p>
+    </div>
+    <div class="card step">
+      <span class="num">03</span>
+      <h3>Compare, then go shopping in real life</h3>
+      <p>The slider shows what changed. When you like a direction, use the <a href="/tools/pink-palette/">palette tool</a> and the <a href="/pink-christmas-tree/">tree guide</a> to actually build it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="grid">
+    <a class="card link-card" href="/what-is-pinksmas/">
+      <span class="num">01</span>
+      <h3>What Pinksmas actually is</h3>
+      <p>Where the word came from, why it spread in eight weeks, and how it differs from Barbiecore and coquette.</p>
+      <span class="more">Read the definition &rarr;</span>
+    </a>
+    <a class="card link-card" href="/pink-christmas-tree/">
+      <span class="num">02</span>
+      <h3>Build the tree</h3>
+      <p>Four rules, three budgets, and the planning numbers nobody tells you until you've bought too much tinsel.</p>
+      <span class="more">See the build guide &rarr;</span>
+    </a>
+    <a class="card link-card" href="/tools/pink-palette/">
+      <span class="num">03</span>
+      <h3>Pick your pinks</h3>
+      <p>A palette generator that gives you five hex codes and a shopping list sized to your tree.</p>
+      <span class="more">Generate a palette &rarr;</span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>The four pinks</h2>
+  <p class="narrow">Most Pinksmas rooms that look wrong look wrong for one reason: too many pinks at the
+  same strength. Pick a lane, then let texture do the work.</p>
+  <div class="grid four">
+    <div class="swatch-card"><div class="chip" style="background:#F6D5DD"></div><h4>Blush</h4><p class="mono">#F6D5DD</p><p>The safe one. Reads almost white in photos, which is why it survives on camera.</p></div>
+    <div class="swatch-card"><div class="chip" style="background:#F3A6BC"></div><h4>Rose</h4><p class="mono">#F3A6BC</p><p>The middle. Works with brass, looks expensive with velvet ribbon.</p></div>
+    <div class="swatch-card"><div class="chip" style="background:#E8467C"></div><h4>Hot pink</h4><p class="mono">#E8467C</p><p>One object only. A whole tree in this is a photo, not a room.</p></div>
+    <div class="swatch-card"><div class="chip" style="background:#C2185B"></div><h4>Fuchsia</h4><p class="mono">#C2185B</p><p>The evening version. Pair with chrome, never with gold.</p></div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="split">
+    <div>
+      <h2>From a preview to a real room</h2>
+      <p>The studio is a sketch, not a shopping cart. Once you know which pink you want, the rest of this site is the field guide:</p>
+      <ul class="ticks">
+        <li><a href="/pink-christmas-decor-ideas/">Decor ideas</a> for the mantel, table and gifts, without buying a second tree.</li>
+        <li><a href="/pink-christmas-nails/">Nail looks</a> that match the same four pinks.</li>
+        <li><a href="/pink-christmas-wallpaper/">Free wallpapers</a> if you just want the mood on a lock screen.</li>
+        <li>A <a href="/shop/">small shop</a> of digital plans. Checkout is not live yet.</li>
+      </ul>
+    </div>
+    <aside class="aside">
+      <h4>Honest disclosure</h4>
+      <p>This is an independent site. We are not pinksmas.com, not TikTok, not a brand, and not paid to say any of this.
+      Some outbound links are affiliate links; they never change the recommendation. If something is a
+      bad idea, we say so.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="banner">
+    <h2>Do the palette before you buy anything</h2>
+    <p>Five hex codes, a tree sizing estimate and a shopping list you can take to the store.
+    Takes about forty seconds and saves you a second trip.</p>
+    <p><a class="btn" href="/tools/pink-palette/">Generate my palette</a></p>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">pink<span>smas</span></div>
+        <p class="foot-note">An independent guide to the pink Christmas aesthetic, plus a room-restyle studio. Not affiliated with pinksmas.com, TikTok, Pinterest or any brand mentioned.</p>
+      </div>
+      <div>
+        <h4>Guide</h4>
+        <ul>
+          <li><a href="/">Room studio</a></li>
+          <li><a href="/what-is-pinksmas/">What is Pinksmas</a></li>
+          <li><a href="/pink-christmas-tree/">Build the tree</a></li>
+          <li><a href="/pink-christmas-decor-ideas/">Decor ideas</a></li>
+          <li><a href="/pink-christmas-nails/">Nails</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Free stuff</h4>
+        <ul>
+          <li><a href="/pink-christmas-wallpaper/">Wallpapers</a></li>
+          <li><a href="/tools/pink-palette/">Palette generator</a></li>
+          <li><a href="/shop/">Shop</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-fine">&copy; 2026 getpinksmas.com &middot; Some links are affiliate links, which never change what we recommend.</p>
+  </div>
+</footer>
+<script src="/assets/js/studio.js"></script>
+</body>
+</html>

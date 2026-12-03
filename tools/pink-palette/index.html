@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pink Christmas Palette Generator + Shopping Checklist</title>
+<meta name="description" content="Generate five matching pink Christmas hex codes, sized to your tree, with a downloadable shopping checklist. Free, no signup.">
+<link rel="canonical" href="https://getpinksmas.com/tools/pink-palette/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pink Christmas Palette Generator + Shopping Checklist">
+<meta property="og:description" content="Generate five matching pink Christmas hex codes, sized to your tree, with a downloadable shopping checklist. Free, no signup.">
+<meta property="og:url" content="https://getpinksmas.com/tools/pink-palette/">
+<meta property="og:image" content="https://getpinksmas.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/palette.js" defer></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/">pink<span>smas</span></a>
+    <nav><ul>
+      <li><a href="/">Studio</a></li>
+      <li><a href="/what-is-pinksmas/">What it is</a></li>
+      <li><a href="/pink-christmas-tree/">The tree</a></li>
+      <li><a href="/pink-christmas-decor-ideas/">Decor</a></li>
+      <li><a href="/pink-christmas-nails/">Nails</a></li>
+      <li><a href="/pink-christmas-wallpaper/">Wallpapers</a></li>
+      <li><a href="/tools/pink-palette/" class="on">Palette tool</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main>
+
+<section class="hero small">
+  <div class="blob b1"></div>
+  <div class="wrap narrow">
+    <p class="kicker">Free tool</p>
+    <h1>Pink Christmas palette generator</h1>
+    <p class="lede">Five hex codes that actually go together, plus the two quantities people always get
+    wrong on the tree. No signup, no email, works offline.</p>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="tool">
+    <div class="controls">
+      <label>Dominant pink
+        <select id="base">
+          <option value="blush">Blush</option>
+          <option value="rose" selected>Rose</option>
+          <option value="hot">Hot pink</option>
+          <option value="fuchsia">Fuchsia</option>
+          <option value="peach">Peach</option>
+        </select>
+      </label>
+      <label>Intensity
+        <select id="intensity">
+          <option value="soft">Soft</option>
+          <option value="balanced" selected>Balanced</option>
+          <option value="bold">Bold</option>
+        </select>
+      </label>
+      <label>Finish
+        <select id="finish">
+          <option value="matte">Matte</option>
+          <option value="velvet" selected>Velvet</option>
+          <option value="glossy">Glossy / chrome</option>
+        </select>
+      </label>
+      <label>Tree height
+        <select id="height">
+          <option value="4.5">4.5 ft</option>
+          <option value="6" selected>6 ft</option>
+          <option value="7.5">7.5 ft</option>
+          <option value="9">9 ft</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="out">
+      <div id="swatches" class="sw"></div>
+      <div class="tool-actions">
+        <button id="copy" class="btn small" type="button">Copy palette</button>
+        <button id="download" class="btn small ghost" type="button">Download checklist</button>
+      </div>
+      <div id="list" class="checklist"></div>
+    </div>
+  </div>
+
+  <div class="narrow">
+    <h2>What this does</h2>
+    <p>It is arithmetic, not AI. Each palette is derived from one anchor hue, then pushed apart in
+    lightness and saturation so the five colours have a job: a dominant, a wall/background, a deeper
+    tree tone, an accent, and a metal. Changing intensity moves saturation; changing finish moves
+    lightness and swaps the metal between brass and chrome.</p>
+
+    <h2>How to use it</h2>
+    <ol>
+      <li>Pick the pink you already own or already like. Do not start from a palette you saw online.</li>
+      <li>Copy the five codes. Take them to the paint mixer, the ribbon aisle, or the printer.</li>
+      <li>Download the checklist and buy only what is on it. The quantities are estimates; a sparse
+      tree needs less.</li>
+    </ol>
+
+    <h2>Why five and not three</h2>
+    <p>Three colours is enough for a graphic, not for a room. You need a background (the wall or the
+    tree base), a dominant, a darker tone for depth, one accent that appears twice in the room, and a
+    metal to tie the lighting together. That is five.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">pink<span>smas</span></div>
+        <p class="foot-note">An independent guide to the pink Christmas aesthetic. Not affiliated with pinksmas.com, TikTok, Pinterest or any brand mentioned.</p>
+      </div>
+      <div>
+        <h4>Guide</h4>
+        <ul>
+          <li><a href="/">Room studio</a></li>
+          <li><a href="/what-is-pinksmas/">What is Pinksmas</a></li>
+          <li><a href="/pink-christmas-tree/">Build the tree</a></li>
+          <li><a href="/pink-christmas-decor-ideas/">Decor ideas</a></li>
+          <li><a href="/pink-christmas-nails/">Nails</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Free stuff</h4>
+        <ul>
+          <li><a href="/pink-christmas-wallpaper/">Wallpapers</a></li>
+          <li><a href="/tools/pink-palette/">Palette generator</a></li>
+          <li><a href="/shop/">Shop</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-fine">&copy; 2026 getpinksmas.com &middot; Some links are affiliate links, which never change what we recommend.</p>
+  </div>
+</footer>
+</body>
+</html>
