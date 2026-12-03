@@ -624,3 +624,68 @@ body.home footer.site a:hover{opacity:1;color:var(--pink-deep)}
 body.home .foot-brand{color:var(--ink);font-weight:600}
 body.home .foot-note{color:#7a5f6a}
 body.home .foot-fine{border-top-color:rgba(61,31,46,.1);color:#8a6a74}
+
+/* homepage payment */
+body.home .nav-buy{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:.42em 1em;
+  border-radius:999px;border:0;
+  background:linear-gradient(90deg,#c2185b 0%,#d42d66 42%,#e85a8a 100%);
+  color:#fff !important;opacity:1 !important;
+  font-weight:700;font-size:.9rem;
+  box-shadow:0 4px 14px rgba(194,24,91,.22);
+}
+body.home .nav-buy:hover{color:#fff !important;filter:brightness(1.05)}
+body.home .pricing{
+  padding:clamp(8px,2vw,18px) 0 clamp(18px,3vw,32px);
+}
+body.home .pricing-grid{
+  display:grid;
+  grid-template-columns:minmax(0,520px);
+  justify-content:center;
+}
+body.home .price-card{
+  background:#fff;
+  border-radius:28px;
+  padding:clamp(28px,4vw,40px) clamp(24px,4vw,40px) clamp(26px,3vw,36px);
+  box-shadow:0 16px 40px rgba(120,40,70,.10);
+  text-align:left;
+}
+body.home .price-card h2{
+  margin:0 0 .35em;
+  font-size:clamp(1.6rem,3vw,2.1rem);
+  color:#3a1420;
+}
+body.home .price-line{margin:0 0 .8em}
+body.home .price-card .amount{
+  font-family:Fraunces,Georgia,serif;
+  font-size:clamp(2.6rem,5vw,3.4rem);
+  font-weight:650;
+  color:#8d153f;
+  letter-spacing:-.03em;
+  line-height:1;
+}
+body.home .price-perks{
+  list-style:none;margin:0 0 1.4em;padding:0;
+  color:#4a3238;font-size:1rem;line-height:1.45;
+}
+body.home .price-perks li{
+  position:relative;
+  padding:.28em 0 .28em 1.5em;
+}
+body.home .price-perks li:before{
+  content:"✓";
+  position:absolute;left:0;top:.28em;
+  color:#c2185b;font-weight:700;
+}
+body.home .price-buy{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-width:min(100%,220px);
+  padding:.85em 1.5em;
+  border-radius:999px;border:0;
+  color:#fff;
+  font-weight:700;font-size:1.05rem;
+  background:linear-gradient(90deg,#c2185b 0%,#d42d66 42%,#e85a8a 100%);
+  box-shadow:0 8px 20px rgba(194,24,91,.28);
+}
+body.home .price-buy:hover{color:#fff;filter:brightness(1.05)}
