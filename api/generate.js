@@ -38,10 +38,31 @@ const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const PRIMARY_MODEL = "bfl/flux-kontext-pro";
 const FALLBACK_MODEL = "google/gemini-2.5-flash-image";
 
+function headerVal(value) {
+  if (!value) return "";
+  return String(Array.isArray(value) ? value[0] : value).trim();
+}
+
 function gatewayToken(req) {
-  const header =
-    (req && (req.headers["x-vercel-oidc-token"] || req.headers["X-Vercel-Oidc-Token"])) || "";
-  return process.env.AI_GATEWAY_API_KEY || header || process.env.VERCEL_OIDC_TOKEN || "";
+  const header = headerVal(req && (req.headers["x-vercel-oidc-token"] || req.headers["X-Vercel-Oidc-Token"]));
+  return (process.env.AI_GATEWAY_API_KEY || header || process.env.VERCEL_OIDC_TOKEN || "").trim();
+}
+
+function publicDetail(payload) {
+  if (!payload) return "";
+  if (typeof payload === "string") return payload.slice(0, 240);
+  const msg =
+    (payload.error && payload.error.message) ||
+    payload.message ||
+    (typeof payload.error === "string" ? payload.error : "") ||
+    payload.error_description ||
+    "";
+  if (msg) return String(msg).slice(0, 240);
+  try {
+    return JSON.stringify(payload).slice(0, 240);
+  } catch {
+    return "";
+  }
 }
 
 function json(res, status, body) {
@@ -259,13 +280,19 @@ module.exports = async function handler(req, res) {
         result = fallback;
         model = FALLBACK_MODEL;
       } else if (!result.ok) {
+        const detail = publicDetail(result.payload);
+        console.error("gateway primary", result.status, detail);
         json(res, result.status >= 400 ? result.status : 502, {
           error: friendlyGatewayError(result.status, result.payload),
+          detail: detail || undefined,
         });
         return;
       } else {
+        const detail = publicDetail(fallback.payload);
+        console.error("gateway fallback", fallback.status, detail);
         json(res, fallback.status >= 400 ? fallback.status : 502, {
           error: friendlyGatewayError(fallback.status, fallback.payload),
+          detail: detail || undefined,
         });
         return;
       }

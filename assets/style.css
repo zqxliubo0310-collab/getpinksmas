@@ -228,3 +228,6 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 .spinner{display:none;position:absolute;z-index:5;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite}
 .busy .spinner{display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* do not let display:flex/inline-block override the hidden attribute */
+[hidden]{display:none !important}
