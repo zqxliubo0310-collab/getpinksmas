@@ -67,8 +67,8 @@
     placeholder.hidden = true;
     compare.hidden = false;
     afterImg.removeAttribute("src");
-    afterWrap.style.width = "0%";
     slider.value = 0;
+    setCompare(0);
     slider.disabled = true;
     downloadBtn.hidden = true;
     resultUrl = "";
@@ -180,8 +180,11 @@
 
   function setCompare(pct) {
     const p = Math.max(0, Math.min(100, Number(pct)));
-    afterWrap.style.width = p + "%";
-    document.getElementById("handle").style.left = p + "%";
+    // Reveal the after image from the right: slider 0 = all before, 100 = all after.
+    afterWrap.style.width = "100%";
+    afterWrap.style.clipPath = "inset(0 0 0 " + (100 - p) + "%)";
+    const handle = document.getElementById("handle");
+    if (handle) handle.style.left = p + "%";
   }
   slider.addEventListener("input", function () { setCompare(slider.value); });
 
@@ -241,4 +244,14 @@
     a.click();
     a.remove();
   });
+
+  // Preloaded demo before/after (homepage mockup). Keep the slider usable
+  // at a 50/50 split, but do not treat the demo as an uploaded source.
+  if (beforeImg.getAttribute("src") && afterImg.getAttribute("src")) {
+    if (placeholder) placeholder.hidden = true;
+    compare.hidden = false;
+    slider.disabled = false;
+    slider.value = 50;
+    setCompare(50);
+  }
 })();
