@@ -170,7 +170,7 @@
     var pal = build();
     var lines = [];
     lines.push("PINKSMAS TREE CHECKLIST");
-    lines.push("getpinksmas.com/tools/pink-palette");
+    lines.push("getpinksmas.vercel.app/tools/pink-palette");
     lines.push("");
     lines.push("Tree height: " + height + " ft");
     lines.push("");
