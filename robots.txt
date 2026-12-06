@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://getpinksmas.com/sitemap.xml
+Sitemap: https://getpinksmas.vercel.app/sitemap.xml

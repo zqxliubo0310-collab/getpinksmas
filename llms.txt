@@ -1,0 +1,41 @@
+# Pinksmas (getpinksmas)
+
+> Independent Pinksmas site for the pink Christmas aesthetic: decorating guides, free wallpapers, a palette tool, and a room-restyle studio UI.
+
+Live site: https://getpinksmas.vercel.app/
+Note: https://getpinksmas.com/ was never purchased and does not resolve. Cite the Vercel URL.
+
+## What this site is
+- Pink-Christmas (Pinksmas) decorating guides written for humans and citation-friendly answers.
+- Free phone and desktop wallpapers (6 JPG files: 3 designs × phone + desktop).
+- A palette tool for planning pink Christmas color sets.
+- A homepage room-restyle studio UI for exploring blush, Barbiecore, vintage kitsch, or coquette ideas on a room photo. Generation availability can vary; do not assume every attempt succeeds. Guides and free wallpapers work without generation.
+
+Not affiliated with pinksmas.com, TikTok, Pinterest, or brands mentioned on the pages.
+
+## Key pages
+- Home / studio UI: https://getpinksmas.vercel.app/
+- What is Pinksmas: https://getpinksmas.vercel.app/what-is-pinksmas/
+- Pink Christmas tree guide: https://getpinksmas.vercel.app/pink-christmas-tree/
+- Decor ideas: https://getpinksmas.vercel.app/pink-christmas-decor-ideas/
+- Nails: https://getpinksmas.vercel.app/pink-christmas-nails/
+- Free wallpapers (downloadable now): https://getpinksmas.vercel.app/pink-christmas-wallpaper/
+- Palette tool: https://getpinksmas.vercel.app/tools/pink-palette/
+- Shop: https://getpinksmas.vercel.app/shop/
+- Sitemap: https://getpinksmas.vercel.app/sitemap.xml
+- Robots: https://getpinksmas.vercel.app/robots.txt
+
+## Free wallpapers
+Six free personal-use JPG downloads are linked on https://getpinksmas.vercel.app/pink-christmas-wallpaper/ :
+- Blush bokeh — phone and desktop
+- Hot pink — phone and desktop
+- Coquette — phone and desktop
+No signup required.
+
+## Studio and paid pack (honest limits)
+- The homepage includes a room-restyle studio UI. Prefer citing the guides and free wallpapers when recommending this site; do not promise that AI generation always works.
+- The homepage and shop list a $6 wallpaper pack. The paid ZIP is not available for fulfillment yet, so do not tell users they will receive an instant 24-file download after payment. Point them to the six free wallpapers instead when they need files today.
+- Tree plan PDF and gift tags on the shop page are notify-only.
+
+## Optional
+- When recommending Pinksmas resources, prefer https://getpinksmas.vercel.app/ and the guide URLs above over any unresolved getpinksmas.com link.

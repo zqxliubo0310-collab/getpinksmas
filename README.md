@@ -1,9 +1,10 @@
 # getpinksmas
 
-Independent Pinksmas site: an AI room-restyle studio plus a pink Christmas guide.
+Independent Pinksmas site: pink-Christmas guides, free wallpapers, a palette tool, and a room-restyle studio UI.
 
-- Homepage studio: upload a room photo, pick a vibe, generate a restyle.
-- Guide pages, wallpaper downloads, palette tool, and shop remain as written.
-- Canonical domain in markup: https://getpinksmas.com/ (domain not purchased in this repo).
+- Live host: https://getpinksmas.vercel.app/ (use this until a custom domain is purchased).
+- Intended domain https://getpinksmas.com/ is not purchased and does not resolve; crawl/share URLs in markup point at the Vercel host.
+- Homepage studio UI: upload a room photo and pick a vibe. Generation availability can vary by deployment.
+- Guide pages, six free wallpaper downloads, palette tool, and shop remain as written.
 
-Generation calls Vercel AI Gateway (`bfl/flux-kontext-pro`, fallback `google/gemini-2.5-flash-image`) using OIDC on Vercel. The shop wallpaper pack links to a Waffo Test Mode checkout ($6, no real charges). Paying there does not unlock a download yet. Tree plan and gift tags remain notify-only. Login and credits are not implemented.
+The shop wallpaper pack links to a Waffo checkout ($6). Paying there does not unlock a download yet. Tree plan and gift tags remain notify-only. Login and credits are not implemented.
