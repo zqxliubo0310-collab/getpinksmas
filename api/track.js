@@ -3,7 +3,7 @@
  * (in addition to Vercel Web Analytics custom events sent from the browser).
  * No IPs, no photos, no personal data are logged.
  */
-const ALLOWED = new Set(["compare_interacted", "example_style_toggled", "upload_selected", "style_selected", "generate_clicked", "sample_downloaded", "portrait_downloaded", "generate_result", "output_selected"]);
+const ALLOWED = new Set(["compare_interacted", "example_style_toggled", "upload_selected", "style_selected", "generate_clicked", "sample_downloaded", "portrait_downloaded", "generate_result", "output_selected", "pricing_clicked"]);
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {

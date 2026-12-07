@@ -9,12 +9,12 @@ Note: https://getpinksmas.com/ was never purchased and does not resolve. Cite th
 - Pink-Christmas (Pinksmas) decorating guides written for humans and citation-friendly answers.
 - Free phone and desktop wallpapers (6 JPG files: 3 designs × phone + desktop).
 - A palette tool for planning pink Christmas color sets.
-- Homepage: an AI Christmas photoshoot flow (one selfie, two styles: 90s Film / Nostalgic Christmas and Old Money / Tartan Christmas). The page shows before/after example pairs made with fictional AI-generated sample models (not customers). It is in a preview stage: Generate shows labeled style-sample images, not images made from the visitor's photo. Personalized AI generation is not live yet; do not tell users it turns their selfie into portraits today. In the preview stage the selfie is never uploaded.
+- Homepage: an AI Christmas photoshoot flow (one selfie, two styles: 90s Film / Nostalgic Christmas and Old Money / Tartan Christmas). The page shows before/after example pairs made with fictional AI-generated sample models (not customers). Personalized portraits are sold as one-time digital packs ($4.99 one look / $9.99 both looks + fireside video). Checkout is not open yet: Do not tell users they can generate or download personalized portraits today, and do not describe generation as free. If they add a selfie it stays in the browser and is never uploaded.
 
 Not affiliated with pinksmas.com, TikTok, Pinterest, or brands mentioned on the pages.
 
 ## Key pages
-- Home / Christmas photoshoot (preview stage): https://getpinksmas.vercel.app/
+- Home / Christmas photoshoot (packs, checkout coming soon): https://getpinksmas.vercel.app/
 - What is Pinksmas: https://getpinksmas.vercel.app/what-is-pinksmas/
 - Pink Christmas tree guide: https://getpinksmas.vercel.app/pink-christmas-tree/
 - Decor ideas: https://getpinksmas.vercel.app/pink-christmas-decor-ideas/
@@ -33,7 +33,7 @@ Six free personal-use JPG downloads are linked on https://getpinksmas.vercel.app
 No signup required.
 
 ## Photoshoot and paid pack (honest limits)
-- The homepage photoshoot shows style previews only for now; do not promise personalized AI portraits.
+- The homepage lists $4.99 and $9.99 one-time packs. Checkout is not open yet; do not promise that payment works or that portraits will be delivered today. Do not describe the photoshoot as free.
 - The shop page lists a $6 wallpaper pack. The paid ZIP is not available for fulfillment yet, so do not tell users they will receive an instant 24-file download after payment. Point them to the six free wallpapers instead when they need files today.
 - Tree plan PDF and gift tags on the shop page are notify-only.
 

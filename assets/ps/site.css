@@ -25,7 +25,7 @@ p{margin:0 0 1em}
 
 /* header */
 .top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(18px,4vw,48px);background:rgba(20,16,12,.96);border-bottom:1px solid rgba(246,240,226,.08);backdrop-filter:blur(8px)}
-#examples,#styles,#try,#how,#faq{scroll-margin-top:84px}
+#examples,#styles,#try,#pricing,#how,#faq,#fireside{scroll-margin-top:84px}
 .wordmark{font-family:var(--serif);font-size:1.5rem;font-weight:600;text-decoration:none;letter-spacing:.01em;color:var(--ivory)}
 .wordmark i{color:var(--amber);font-weight:500}
 .wordmark.small{font-size:1.3rem;margin-bottom:.4em}
@@ -236,3 +236,27 @@ details p{opacity:.85;margin:0 0 1em;max-width:46em}
 .ps-video{margin:14px 0 0;background:#fbf7ee;padding:10px 10px 8px;box-shadow:0 8px 20px rgba(60,35,10,.22);position:relative}
 .ps-video video{width:100%;max-width:420px;display:block;margin:0 auto;aspect-ratio:3/4;object-fit:cover;background:#000}
 @media (max-width:760px){.top nav a[href="#fireside"],.top nav a[href="#how"],.top nav a[href="#faq"],.top nav a[href="#styles"],.top nav a[href="#examples"]{display:none}}
+
+
+/* pricing packs */
+.plans{display:grid;gap:16px;align-content:start}
+.plan{background:var(--paper);color:#2a1d12;padding:22px 22px 20px;border:1px solid rgba(20,16,12,.08);position:relative}
+.plan-featured{background:var(--green);color:var(--ivory);border:1px solid var(--gold);box-shadow:0 0 0 4px var(--green),0 0 0 5px var(--gold)}
+.plan h3{font-size:1.7rem;margin:0 0 .2em}
+.plan-featured h3{color:var(--ivory)}
+.plan-price{font-family:var(--serif);font-size:2.2rem;margin:0 0 .6em;line-height:1}
+.plan-price small{font-family:var(--type);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-left:.35em;opacity:.7}
+.plan-featured .plan-price{color:var(--gold)}
+.plan ul{margin:0 0 1.2em;padding-left:1.1em}
+.plan li{margin:.35em 0}
+.plan-buy{width:100%}
+.plan-featured .plan-buy{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.plan-tag{position:absolute;top:12px;right:12px;font-family:var(--type);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:.25em .6em;margin:0}
+.step em{font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:.85em;opacity:.65;margin-left:.3em}
+
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,8,6,.72);display:grid;place-items:center;padding:24px}
+.modal[hidden]{display:none!important}
+.modal-card{background:var(--paper);color:#2a1d12;max-width:440px;width:100%;padding:28px 26px;border:1px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.modal-card h3{font-size:2rem;margin:0 0 .4em}
+.modal-card p{margin:0 0 1em}
+.modal-card .btn{width:100%}
