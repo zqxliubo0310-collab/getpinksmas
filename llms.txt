@@ -9,7 +9,7 @@ Note: https://getpinksmas.com/ was never purchased and does not resolve. Cite th
 - Pink-Christmas (Pinksmas) decorating guides written for humans and citation-friendly answers.
 - Free phone and desktop wallpapers (6 JPG files: 3 designs × phone + desktop).
 - A palette tool for planning pink Christmas color sets.
-- Homepage: an AI Christmas photoshoot flow (one selfie, two styles: 90s Film / Nostalgic Christmas and Old Money / Tartan Christmas). The page shows before/after example pairs made with fictional AI-generated sample models (not customers). Personalized portraits are sold as one-time digital packs ($4.99 one look / $9.99 both looks + fireside video). Checkout is not open yet: Do not tell users they can generate or download personalized portraits today, and do not describe generation as free. If they add a selfie it stays in the browser and is never uploaded.
+- Homepage: an AI Christmas photoshoot flow (one selfie, two styles: 90s Film / Nostalgic Christmas and Old Money / Tartan Christmas). The page shows before/after example pairs made with fictional AI-generated sample models (not customers). Personalized portraits and a fireside clip are sold as one-time digital packs ($4.99 one look / $9.99 both looks / $29.90 fireside video). Checkout is not open yet: Do not tell users they can generate or download personalized portraits today, and do not describe generation as free. If they add a selfie it stays in the browser and is never uploaded.
 
 Not affiliated with pinksmas.com, TikTok, Pinterest, or brands mentioned on the pages.
 
@@ -33,7 +33,7 @@ Six free personal-use JPG downloads are linked on https://getpinksmas.vercel.app
 No signup required.
 
 ## Photoshoot and paid pack (honest limits)
-- The homepage lists $4.99 and $9.99 one-time packs. Checkout is not open yet; do not promise that payment works or that portraits will be delivered today. Do not describe the photoshoot as free.
+- The homepage lists three one-time packs: $4.99 One look, $9.99 Both looks (portraits only), and $29.90 Fireside video. Checkout is not open yet; do not promise that payment works or that portraits or video will be delivered today. Do not describe the photoshoot as free.
 - The shop page lists a $6 wallpaper pack. The paid ZIP is not available for fulfillment yet, so do not tell users they will receive an instant 24-file download after payment. Point them to the six free wallpapers instead when they need files today.
 - Tree plan PDF and gift tags on the shop page are notify-only.
 

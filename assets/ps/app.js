@@ -108,7 +108,8 @@
   var modal = $("pay-modal"), choice = $("pay-choice"), closeBtn = $("pay-close");
   var labels = {
     one_look: "You chose One look — $4.99 (6 HD portraits in one style).",
-    both_looks: "You chose Both looks + fireside video — $9.99 (12 HD portraits and one fireside clip)."
+    both_looks: "You chose Both looks — $9.99 (12 HD portraits, 6 per style).",
+    fireside_video: "You chose Fireside video — $29.90 (one personalized fireside video clip)."
   };
   function openModal(tier) {
     if (!modal) return;
