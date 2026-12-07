@@ -115,7 +115,7 @@ module.exports = async function handler(req, res) {
   res.setHeader("X-RateLimit-Remaining", String(Math.max(0, rl.limit - rl.used)));
   if (!rl.allowed) {
     json(res, 429, {
-      error: `You've used today's free photoshoots (${rl.limit} per visitor per day). Please come back tomorrow.`,
+      error: `You've reached today's photoshoot limit (${rl.limit} per visitor per day). Please come back tomorrow.`,
       limit: rl.limit,
     });
     return;
