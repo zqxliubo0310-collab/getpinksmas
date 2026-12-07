@@ -1,5 +1,13 @@
 (function () {
   "use strict";
+  /* preload every example still so slider / first-row switches never flash empty */
+  ["a","b","c","d"].forEach(function (p) {
+    ["selfie","film","tartan"].forEach(function (k) {
+      var im = new Image();
+      im.src = "/assets/img/examples/" + (k === "selfie" ? "selfie-" : k + "-") + p + ".jpg";
+    });
+  });
+
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- analytics ---------- */

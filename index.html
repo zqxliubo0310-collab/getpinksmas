@@ -17,7 +17,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Crimson+Pro:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/ps/site.css?v=20261207b">
+<link rel="preload" as="image" href="/assets/img/examples/selfie-a.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/examples/film-a.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/examples/tartan-a.jpg">
+<link rel="preload" as="image" href="/assets/img/examples/selfie-b.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/examples/film-b.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/examples/tartan-b.jpg">
+<link rel="preload" as="image" href="/assets/img/examples/selfie-c.jpg">
+<link rel="preload" as="image" href="/assets/img/examples/selfie-d.jpg">
+<link rel="preload" as="image" href="/assets/img/examples/film-c.jpg">
+<link rel="preload" as="image" href="/assets/img/examples/film-d.jpg">
+<link rel="preload" as="image" href="/assets/img/examples/tartan-c.jpg">
+<link rel="preload" as="image" href="/assets/img/examples/tartan-d.jpg">
+<link rel="stylesheet" href="/assets/ps/site.css?v=20261207c">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
   {"@type":"WebSite","@id":"https://getpinksmas.vercel.app/#website","name":"Tinsel & Tartan","url":"https://getpinksmas.vercel.app/",
@@ -73,8 +85,8 @@
         <button type="button" role="tab" class="sw sw-tartan" data-style="tartan" aria-selected="false">Old Money</button>
       </div>
       <div class="cmp-frame" id="cmp-frame">
-        <img class="cmp-img cmp-before" id="cmp-before" src="/assets/img/examples/selfie-a.jpg" alt="Before: casual selfie of fictional sample model A" width="720" height="960">
-        <img class="cmp-img cmp-after" id="cmp-after" src="/assets/img/examples/film-a.jpg" alt="After: 90s film Christmas portrait of the same fictional sample model" width="720" height="960">
+        <img class="cmp-img cmp-before" id="cmp-before" src="/assets/img/examples/selfie-a.jpg" alt="Before: casual selfie of fictional sample model A" width="720" height="960" fetchpriority="high">
+        <img class="cmp-img cmp-after" id="cmp-after" src="/assets/img/examples/film-a.jpg" alt="After: 90s film Christmas portrait of the same fictional sample model" width="720" height="960" fetchpriority="high">
         <span class="cmp-tag cmp-tag-l">Before</span>
         <span class="cmp-tag cmp-tag-r">After</span>
         <div class="cmp-line" id="cmp-line" aria-hidden="true"><span class="cmp-knob">&#8596;</span></div>
@@ -82,8 +94,8 @@
       </div>
       <p class="cmp-cap" id="cmp-cap">Example &middot; fictional sample model &middot; not a customer result</p>
       <div class="cmp-people" role="group" aria-label="Choose a sample model">
-        <button type="button" class="pp" data-person="a" aria-pressed="true"><img src="/assets/img/examples/selfie-a.jpg" alt="Sample model A"></button>
-        <button type="button" class="pp" data-person="b" aria-pressed="false"><img src="/assets/img/examples/selfie-b.jpg" alt="Sample model B"></button>
+        <button type="button" class="pp" data-person="a" aria-pressed="true"><img src="/assets/img/examples/selfie-a.jpg" fetchpriority="high" alt="Sample model A"></button>
+        <button type="button" class="pp" data-person="b" aria-pressed="false"><img src="/assets/img/examples/selfie-b.jpg" fetchpriority="high" alt="Sample model B"></button>
         <button type="button" class="pp" data-person="c" aria-pressed="false"><img src="/assets/img/examples/selfie-c.jpg" alt="Sample model C"></button>
         <button type="button" class="pp" data-person="d" aria-pressed="false"><img src="/assets/img/examples/selfie-d.jpg" alt="Sample model D"></button>
       </div>
@@ -103,15 +115,15 @@
     <div class="pairs">
         <figure class="pair">
           <div class="pair-imgs">
-            <div class="shot shot-before"><img src="/assets/img/examples/selfie-a.jpg" alt="Before: casual phone selfie of fictional sample model A" loading="lazy" width="720" height="960"><span class="shot-tag">Before · selfie</span></div>
-            <div class="shot shot-after"><img src="/assets/img/examples/film-a.jpg" alt="After: 90s Film Christmas portrait of the same fictional sample model A" loading="lazy" width="720" height="960"><span class="shot-tag">After · portrait</span></div>
+            <div class="shot shot-before"><img src="/assets/img/examples/selfie-a.jpg" fetchpriority="high" alt="Before: casual phone selfie of fictional sample model A" loading="eager" width="720" height="960"><span class="shot-tag">Before · selfie</span></div>
+            <div class="shot shot-after"><img src="/assets/img/examples/film-a.jpg" fetchpriority="high" alt="After: 90s Film Christmas portrait of the same fictional sample model A" loading="eager" width="720" height="960"><span class="shot-tag">After · portrait</span></div>
           </div>
           <figcaption>Example 1 &middot; sample model A (fictional)</figcaption>
         </figure>
         <figure class="pair">
           <div class="pair-imgs">
-            <div class="shot shot-before"><img src="/assets/img/examples/selfie-b.jpg" alt="Before: casual phone selfie of fictional sample model B" loading="lazy" width="720" height="960"><span class="shot-tag">Before · selfie</span></div>
-            <div class="shot shot-after"><img src="/assets/img/examples/film-b.jpg" alt="After: 90s Film Christmas portrait of the same fictional sample model B" loading="lazy" width="720" height="960"><span class="shot-tag">After · portrait</span></div>
+            <div class="shot shot-before"><img src="/assets/img/examples/selfie-b.jpg" fetchpriority="high" alt="Before: casual phone selfie of fictional sample model B" loading="eager" width="720" height="960"><span class="shot-tag">Before · selfie</span></div>
+            <div class="shot shot-after"><img src="/assets/img/examples/film-b.jpg" fetchpriority="high" alt="After: 90s Film Christmas portrait of the same fictional sample model B" loading="eager" width="720" height="960"><span class="shot-tag">After · portrait</span></div>
           </div>
           <figcaption>Example 2 &middot; sample model B (fictional)</figcaption>
         </figure>
@@ -146,15 +158,15 @@
     <div class="pairs">
         <figure class="pair">
           <div class="pair-imgs">
-            <div class="shot shot-before"><img src="/assets/img/examples/selfie-a.jpg" alt="Before: casual phone selfie of fictional sample model A" loading="lazy" width="720" height="960"><span class="shot-tag">Before · selfie</span></div>
-            <div class="shot shot-after"><img src="/assets/img/examples/tartan-a.jpg" alt="After: Old Money / Tartan Christmas portrait of the same fictional sample model A" loading="lazy" width="720" height="960"><span class="shot-tag">After · portrait</span></div>
+            <div class="shot shot-before"><img src="/assets/img/examples/selfie-a.jpg" fetchpriority="high" alt="Before: casual phone selfie of fictional sample model A" loading="eager" width="720" height="960"><span class="shot-tag">Before · selfie</span></div>
+            <div class="shot shot-after"><img src="/assets/img/examples/tartan-a.jpg" fetchpriority="high" alt="After: Old Money / Tartan Christmas portrait of the same fictional sample model A" loading="eager" width="720" height="960"><span class="shot-tag">After · portrait</span></div>
           </div>
           <figcaption>Example 1 &middot; sample model A (fictional)</figcaption>
         </figure>
         <figure class="pair">
           <div class="pair-imgs">
-            <div class="shot shot-before"><img src="/assets/img/examples/selfie-b.jpg" alt="Before: casual phone selfie of fictional sample model B" loading="lazy" width="720" height="960"><span class="shot-tag">Before · selfie</span></div>
-            <div class="shot shot-after"><img src="/assets/img/examples/tartan-b.jpg" alt="After: Old Money / Tartan Christmas portrait of the same fictional sample model B" loading="lazy" width="720" height="960"><span class="shot-tag">After · portrait</span></div>
+            <div class="shot shot-before"><img src="/assets/img/examples/selfie-b.jpg" fetchpriority="high" alt="Before: casual phone selfie of fictional sample model B" loading="eager" width="720" height="960"><span class="shot-tag">Before · selfie</span></div>
+            <div class="shot shot-after"><img src="/assets/img/examples/tartan-b.jpg" fetchpriority="high" alt="After: Old Money / Tartan Christmas portrait of the same fictional sample model B" loading="eager" width="720" height="960"><span class="shot-tag">After · portrait</span></div>
           </div>
           <figcaption>Example 2 &middot; sample model B (fictional)</figcaption>
         </figure>
@@ -286,6 +298,6 @@
     <p class="foot-old">Looking for the pink Christmas pages? <a href="/what-is-pinksmas/">Guides</a> &middot; <a href="/pink-christmas-wallpaper/">Free wallpapers</a> &middot; <a href="/tools/pink-palette/">Palette tool</a> &middot; <a href="/shop/">Shop</a></p>
   </div>
 </footer>
-<script src="/assets/ps/app.js?v=20261207b"></script>
+<script src="/assets/ps/app.js?v=20261207c"></script>
 </body>
 </html>
