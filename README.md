@@ -1,6 +1,6 @@
 # getpinksmas
 
-Independent site: an AI Christmas photoshoot flow on the homepage, plus pink-Christmas guides, free wallpapers, a palette tool and a shop page.
+Independent site. The homepage is **Tinsel & Tartan**, a standalone vintage / old-money AI Christmas photoshoot page built around before/after comparisons (own CSS/JS in `assets/ps/`, no dependency on the legacy pink theme). The pink-Christmas guides, free wallpapers, palette tool and shop page keep their old look and URLs and are linked lightly from the homepage footer.
 
 - Live host: https://getpinksmas.vercel.app/ (no custom domain; getpinksmas.com is not purchased).
 - Guide pages, wallpapers, palette tool and shop keep their URLs.
@@ -20,7 +20,9 @@ shown back in the browser via an object URL; in stub mode it is never sent to th
 - `api/_lib/providers/stub.js` — the sample-image provider.
 - `api/_lib/rate-limit.js` — per-IP daily limit.
 - `api/track.js` — demand beacon (logs one JSON line per event to Vercel runtime logs).
-- `assets/js/photoshoot.js`, `assets/photoshoot.css` — frontend.
+- `index.html`, `assets/ps/site.css`, `assets/ps/app.js` — the homepage (before/after slider, example pairs, generator flow).
+- `assets/img/examples/` — 4 fictional sample models × (selfie + 90s film portrait + tartan portrait), generated with an image model using each selfie as reference. Labeled as examples, not customer results.
+- `assets/img/photoshoot/` — the 8 generic STYLE SAMPLE images returned by the stub.
 
 ### Env vars
 | Var | Default | Meaning |
@@ -41,7 +43,7 @@ and drops the "style sample" labels. Update the privacy copy on the homepage at 
 
 ### Demand events
 Sent from the browser to Vercel Web Analytics custom events (`window.va("event", …)`) and to `/api/track`:
-`upload_selected`, `style_selected`, `generate_clicked`, `generate_result`, `sample_downloaded`.
+`upload_selected`, `style_selected`, `generate_clicked`, `generate_result`, `sample_downloaded`, plus `compare_interacted` / `example_style_toggled` for the before/after slider.
 Note: Web Analytics custom events are shown only on Vercel Pro/Enterprise; `/api/track` lines are in runtime logs
 (`"t":"photoshoot_event"`), which have short retention on Hobby.
 

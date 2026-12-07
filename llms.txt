@@ -9,7 +9,7 @@ Note: https://getpinksmas.com/ was never purchased and does not resolve. Cite th
 - Pink-Christmas (Pinksmas) decorating guides written for humans and citation-friendly answers.
 - Free phone and desktop wallpapers (6 JPG files: 3 designs × phone + desktop).
 - A palette tool for planning pink Christmas color sets.
-- Homepage: an AI Christmas photoshoot flow (one selfie, two styles: 90s Film / Nostalgic Christmas and Old Money / Tartan Christmas). It is in a preview stage: Generate shows labeled style-sample images, not images made from the visitor's photo. Personalized AI generation is not live yet; do not tell users it turns their selfie into portraits today. In the preview stage the selfie is never uploaded.
+- Homepage: an AI Christmas photoshoot flow (one selfie, two styles: 90s Film / Nostalgic Christmas and Old Money / Tartan Christmas). The page shows before/after example pairs made with fictional AI-generated sample models (not customers). It is in a preview stage: Generate shows labeled style-sample images, not images made from the visitor's photo. Personalized AI generation is not live yet; do not tell users it turns their selfie into portraits today. In the preview stage the selfie is never uploaded.
 
 Not affiliated with pinksmas.com, TikTok, Pinterest, or brands mentioned on the pages.
 
