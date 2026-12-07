@@ -252,6 +252,8 @@ details p{opacity:.85;margin:0 0 1em;max-width:46em}
 .plan ul{margin:0 0 1.2em;padding-left:1.1em}
 .plan li{margin:.35em 0}
 .plan-buy{width:100%}
+.plan .btn-line{border-color:rgba(20,16,12,.45);color:var(--ink);background:transparent}
+.plan .btn-line:hover{border-color:var(--amber);color:var(--ink);background:rgba(217,144,47,.18)}
 .plan-featured .plan-buy{background:var(--amber);color:var(--ink);border-color:var(--amber)}
 .plan-tag{position:absolute;top:12px;right:12px;font-family:var(--type);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:.25em .6em;margin:0}
 .step em{font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:.85em;opacity:.65;margin-left:.3em}
