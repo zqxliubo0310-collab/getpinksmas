@@ -74,7 +74,7 @@
   var go = $("ps-generate"), status = $("ps-status");
   var empty = $("ps-empty"), loading = $("ps-loading"), output = $("ps-output"), grid = $("ps-grid");
   var looks = Array.prototype.slice.call(document.querySelectorAll(".look"));
-  var state = { file: null, style: "", busy: false, config: { mode: "preview", needsSelfie: false } };
+  var state = { file: null, style: "", output: "photos", busy: false, config: { mode: "preview", needsSelfie: false } };
   var thumbUrl = null;
 
   function setStatus(msg, isErr) { status.textContent = msg || ""; status.className = "status" + (isErr ? " err" : ""); }
@@ -109,6 +109,17 @@
     });
   });
 
+
+  var outs = Array.prototype.slice.call(document.querySelectorAll(".out"));
+  outs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.output = b.getAttribute("data-output");
+      outs.forEach(function (o) { o.setAttribute("aria-checked", o === b ? "true" : "false"); });
+      track("output_selected", { output_type: state.output });
+      $("ps-generate").textContent = state.output === "video" ? "Generate video preview" : "Generate style preview";
+    });
+  });
+
   function downscale(file) {
     return new Promise(function (resolve, reject) {
       var img = new Image();
@@ -129,55 +140,98 @@
   function render(data) {
     grid.innerHTML = "";
     var live = data.mode === "live";
-    $("ps-results-title").textContent = live ? "Your " + data.styleLabel + " portraits" : "Style preview: " + data.styleLabel;
+    var isVideo = data.output === "video";
+    $("ps-results-title").textContent = live
+      ? (isVideo ? "Your fireside video" : "Your " + data.styleLabel + " portraits")
+      : (isVideo ? "Style preview: fireside video" : "Style preview: " + data.styleLabel);
     output.querySelector(".ps-badge-line").hidden = live;
-    output.querySelector(".ps-disclaimer").hidden = live;
-    data.images.forEach(function (im, i) {
-      var card = document.createElement("figure"); card.className = "ps-card";
-      var img = document.createElement("img");
-      img.src = im.url; img.loading = "lazy";
-      img.alt = live ? "AI Christmas portrait " + (i + 1) : "Style sample " + (i + 1) + " of the " + data.styleLabel + " look (not your photo)";
-      card.appendChild(img);
-      if (!live) { var tag = document.createElement("span"); tag.className = "ps-tag"; tag.textContent = "STYLE SAMPLE · 示例效果"; card.appendChild(tag); }
-      var foot = document.createElement("figcaption"); foot.className = "ps-card-foot";
-      var label = document.createElement("span");
-      label.textContent = live ? "Portrait " + (i + 1) : "Style preview — personalized AI generation coming soon";
-      var a = document.createElement("a");
-      a.href = im.url;
-      a.setAttribute("download", "tinsel-tartan-" + (live ? "portrait" : "style-sample") + "-" + data.style + "-" + (i + 1) + ".jpg");
-      a.textContent = live ? "Download" : "Download sample";
-      a.addEventListener("click", function () { track(live ? "portrait_downloaded" : "sample_downloaded", { style: data.style, index: i + 1 }); });
-      foot.appendChild(label); foot.appendChild(a); card.appendChild(foot);
-      grid.appendChild(card);
-    });
+    var badge = output.querySelector(".ps-badge");
+    if (badge) badge.textContent = isVideo
+      ? "STYLE SAMPLE · personalized video coming soon"
+      : "Style preview — personalized AI generation coming soon";
+    var disc = output.querySelector(".ps-disclaimer");
+    disc.hidden = live;
+    disc.textContent = isVideo
+      ? "This is a sample fireside clip, not made from your selfie. Personalized video from your photo is coming soon."
+      : "Sample images of the look you picked. They are not made from your selfie, and nothing about your photo was changed.";
+    if (isVideo) {
+      (data.videos || []).forEach(function (vid, i) {
+        var card = document.createElement("figure"); card.className = "ps-video";
+        var v = document.createElement("video");
+        v.setAttribute("controls", "");
+        v.setAttribute("playsinline", "");
+        v.setAttribute("preload", "metadata");
+        if (vid.poster) v.poster = vid.poster;
+        v.src = vid.url;
+        v.setAttribute("aria-label", live ? "Your fireside Christmas video" : "Style sample fireside clip (not made from your selfie)");
+        card.appendChild(v);
+        if (!live) {
+          var tag = document.createElement("span"); tag.className = "ps-tag";
+          tag.textContent = "STYLE SAMPLE · personalized video coming soon";
+          card.appendChild(tag);
+        }
+        var foot = document.createElement("figcaption"); foot.className = "ps-card-foot";
+        var label = document.createElement("span");
+        label.textContent = live ? "Fireside clip" : "Style preview — personalized video coming soon";
+        var a = document.createElement("a");
+        a.href = vid.url;
+        a.setAttribute("download", "tinsel-tartan-" + (live ? "fireside" : "style-sample-fireside") + ".mp4");
+        a.textContent = live ? "Download" : "Download sample";
+        a.addEventListener("click", function () { track(live ? "portrait_downloaded" : "sample_downloaded", { style: data.style, output_type: "video", index: i + 1 }); });
+        foot.appendChild(label); foot.appendChild(a); card.appendChild(foot);
+        grid.appendChild(card);
+      });
+    } else {
+      data.images.forEach(function (im, i) {
+        var card = document.createElement("figure"); card.className = "ps-card";
+        var img = document.createElement("img");
+        img.src = im.url; img.loading = "lazy";
+        img.alt = live ? "AI Christmas portrait " + (i + 1) : "Style sample " + (i + 1) + " of the " + data.styleLabel + " look (not your photo)";
+        card.appendChild(img);
+        if (!live) { var tag = document.createElement("span"); tag.className = "ps-tag"; tag.textContent = "STYLE SAMPLE · 示例效果"; card.appendChild(tag); }
+        var foot = document.createElement("figcaption"); foot.className = "ps-card-foot";
+        var label = document.createElement("span");
+        label.textContent = live ? "Portrait " + (i + 1) : "Style preview — personalized AI generation coming soon";
+        var a = document.createElement("a");
+        a.href = im.url;
+        a.setAttribute("download", "tinsel-tartan-" + (live ? "portrait" : "style-sample") + "-" + data.style + "-" + (i + 1) + ".jpg");
+        a.textContent = live ? "Download" : "Download sample";
+        a.addEventListener("click", function () { track(live ? "portrait_downloaded" : "sample_downloaded", { style: data.style, output_type: "photos", index: i + 1 }); });
+        foot.appendChild(label); foot.appendChild(a); card.appendChild(foot);
+        grid.appendChild(card);
+      });
+    }
     show("output");
   }
 
   go.addEventListener("click", function () {
     if (go.disabled) return;
     state.busy = true; refresh(); setStatus(""); show("loading");
-    track("generate_clicked", { style: state.style, mode: state.config.mode });
+    track("generate_clicked", { style: state.style, mode: state.config.mode, output_type: state.output });
     var live = state.config.needsSelfie, req;
     if (live) {
       req = downscale(state.file).then(function (blob) {
-        var fd = new FormData(); fd.append("style", state.style); fd.append("image", blob, "selfie.jpg");
+        var fd = new FormData(); fd.append("style", state.style); fd.append("output", state.output); fd.append("image", blob, "selfie.jpg");
         return fetch("/api/photoshoot", { method: "POST", body: fd });
       });
     } else {
       // Preview mode: only the style name is sent. The selfie never leaves this device.
-      req = fetch("/api/photoshoot", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ style: state.style }) });
+      req = fetch("/api/photoshoot", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ style: state.style, output: state.output }) });
     }
     Promise.all([req, new Promise(function (r) { setTimeout(r, 1100); })]).then(function (arr) {
       var r = arr[0];
       return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
     }).then(function (res) {
-      if (!res.ok || !res.d.images) {
+      var hasOut = res.d && ((res.d.output === "video" ? (res.d.videos && res.d.videos.length) : (res.d.images && res.d.images.length)));
+      if (!res.ok || !hasOut) {
         show("empty"); setStatus(res.d.error || "Something went wrong. Nothing was generated.", true);
-        track("generate_result", { ok: false, style: state.style }); return;
+        track("generate_result", { ok: false, style: state.style, output_type: state.output }); return;
       }
       render(res.d);
-      track("generate_result", { ok: true, style: state.style, mode: res.d.mode });
-      if (!live) setStatus("Showing style samples. Personalized AI portraits from your selfie are coming soon.");
+      track("generate_result", { ok: true, style: state.style, mode: res.d.mode, output_type: res.d.output || state.output });
+      if (!live) setStatus(state.output === "video"
+        ? "Showing a sample fireside clip. Personalized video from your selfie is coming soon."
+        : "Showing style samples. Personalized AI portraits from your selfie are coming soon.");
     }).catch(function () {
       show("empty"); setStatus("Could not reach the server. Nothing was generated.", true);
     }).then(function () { state.busy = false; refresh(); });

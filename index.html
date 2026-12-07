@@ -29,7 +29,7 @@
 <link rel="preload" as="image" href="/assets/img/examples/film-d.jpg">
 <link rel="preload" as="image" href="/assets/img/examples/tartan-c.jpg">
 <link rel="preload" as="image" href="/assets/img/examples/tartan-d.jpg">
-<link rel="stylesheet" href="/assets/ps/site.css?v=20261207c">
+<link rel="stylesheet" href="/assets/ps/site.css?v=20261207d">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
   {"@type":"WebSite","@id":"https://getpinksmas.vercel.app/#website","name":"Tinsel & Tartan","url":"https://getpinksmas.vercel.app/",
@@ -57,6 +57,7 @@
   <nav aria-label="Main">
     <a href="#examples">Before &amp; after</a>
     <a href="#styles">Two looks</a>
+    <a href="#fireside">Fireside</a>
     <a href="#how">How it works</a>
     <a href="#faq">Questions</a>
     <a class="top-cta" href="#try">Try it</a>
@@ -189,13 +190,43 @@
   </div>
 </section>
 
+
+<!-- FIRESIDE VIDEO -->
+<section class="fireside" id="fireside">
+  <div class="fireside-in">
+    <header class="ex-head">
+      <p class="typed gold">Fireside video</p>
+      <h2>A quiet minute <em>by the fire.</em></h2>
+      <p>The same fictional sample model, warming her hands at a Christmas fireplace. A short looping clip of the Old Money / Tartan look &mdash; not a customer result, and not made from a visitor&rsquo;s photo.</p>
+    </header>
+    <div class="fireside-pair">
+      <figure class="fs-shot fs-before">
+        <img src="/assets/img/examples/selfie-a.jpg" alt="Before: casual phone selfie of fictional sample model A" width="720" height="960">
+        <span class="shot-tag">Before &middot; selfie</span>
+        <figcaption>The everyday selfie</figcaption>
+      </figure>
+      <figure class="fs-shot fs-after">
+        <video autoplay muted loop playsinline preload="metadata"
+          poster="/assets/video/fireside-tartan-a-poster.jpg"
+          width="720" height="974"
+          aria-label="Example fireside Christmas clip of fictional sample model A, not a customer result">
+          <source src="/assets/video/fireside-tartan-a.mp4" type="video/mp4">
+        </video>
+        <span class="shot-tag">After &middot; fireside video</span>
+        <figcaption>A six-second fireside clip</figcaption>
+      </figure>
+    </div>
+    <p class="ex-foot">Example &middot; fictional sample model &middot; not a customer result</p>
+  </div>
+</section>
+
 <!-- TRY -->
 <section class="try" id="try">
   <div class="try-in">
     <header class="try-head">
       <p class="typed amber">Try the flow &middot; preview stage</p>
       <h2>Load your selfie. <em>Pick a look.</em></h2>
-      <p class="try-note"><strong>Style preview &mdash; personalized AI generation coming soon.</strong> Generate currently returns sample images of the look you pick &mdash; not your photo, and nothing about your selfie is changed or sent anywhere.</p>
+      <p class="try-note"><strong>Style preview &mdash; personalized AI generation coming soon.</strong> Generate currently returns a style preview &mdash; sample photos of the look you pick, or one sample fireside clip &mdash; not your photo, and nothing about your selfie is changed or sent anywhere.</p>
     </header>
 
     <div class="try-grid">
@@ -220,14 +251,20 @@
           </button>
         </div>
 
-        <h3 class="step"><span>03</span> Develop</h3>
+        <h3 class="step"><span>03</span> Photos or video</h3>
+        <div class="outputs" role="radiogroup" aria-label="Output type">
+          <button type="button" class="out" role="radio" data-output="photos" aria-checked="true">Photos <small>A set of stills</small></button>
+          <button type="button" class="out" role="radio" data-output="video" aria-checked="false">Video <small>Fireside clip</small></button>
+        </div>
+
+        <h3 class="step"><span>04</span> Develop</h3>
         <button type="button" class="btn btn-amber go" id="ps-generate" disabled>Generate style preview</button>
         <p class="status" id="ps-status" role="status" aria-live="polite"></p>
       </form>
 
       <div class="sheet" id="ps-results" aria-live="polite">
         <div class="sheet-empty" id="ps-empty">
-          <p><strong>The contact sheet is empty.</strong><br>Add a selfie, choose a look, then press Generate.</p>
+          <p><strong>The contact sheet is empty.</strong><br>Add a selfie, choose a look and photos or video, then press Generate.</p>
         </div>
         <div class="sheet-loading" id="ps-loading" hidden>
           <div class="reel" aria-hidden="true"></div>
@@ -253,7 +290,7 @@
     <ol class="steps">
       <li><span>1</span><div><h3>One selfie</h3><p>A single clear photo of you. No set of ten training photos, no account.</p></div></li>
       <li><span>2</span><div><h3>One look</h3><p>90s film nostalgia or old money tartan &mdash; each is a small set of Christmas scenes.</p></div></li>
-      <li><span>3</span><div><h3>A set of 4 portraits</h3><p>When personalized generation launches, each run will return four high-resolution Christmas portraits of you, ready to download.</p></div></li>
+      <li><span>3</span><div><h3>A set of 4 portraits</h3><p>When personalized generation launches, each run will return four high-resolution Christmas portraits of you, ready to download. A short fireside video option will use the same selfie.</p></div></li>
     </ol>
     <p class="how-note">Today the site is in a preview stage. The before and after pairs above are examples with fictional sample models, and the Generate button shows labeled style samples. We will not show a sample as if it were made from your face.</p>
 
@@ -284,6 +321,7 @@
     <details><summary>How many photos do I get?</summary><p>A run shows 4 images. In the preview stage these are style samples; in the personalized version they will be 4 portraits of you in the chosen style.</p></details>
     <details><summary>Is it free? Is there a limit?</summary><p>Free, with no account and no payment. To keep things fair there is a small daily limit of runs per visitor.</p></details>
     <details><summary>Can I download the sample images?</summary><p>Yes, to save the look or share it as inspiration. Each sample carries a &ldquo;style sample&rdquo; strip so it is never mistaken for a portrait of you.</p></details>
+        <details><summary>Can I get a video, not just stills?</summary><p>There is a sample fireside clip you can preview, of a fictional model warming her hands by the fire. Personalized video from your selfie is not available yet. If you choose Video in the generator today, you will see that same labeled style sample, not a clip made from your photo.</p></details>
     <details><summary>How is this different from writing a ChatGPT or Gemini Christmas prompt?</summary><p>Prompt tools can do any scene, but you write and tune the prompt, including the line that keeps your face the same. Here the scenes and face-keeping instructions are built into each look, so you only pick a style.</p></details>
   </div>
 </section>
@@ -298,6 +336,6 @@
     <p class="foot-old">Looking for the pink Christmas pages? <a href="/what-is-pinksmas/">Guides</a> &middot; <a href="/pink-christmas-wallpaper/">Free wallpapers</a> &middot; <a href="/tools/pink-palette/">Palette tool</a> &middot; <a href="/shop/">Shop</a></p>
   </div>
 </footer>
-<script src="/assets/ps/app.js?v=20261207c"></script>
+<script src="/assets/ps/app.js?v=20261207d"></script>
 </body>
 </html>

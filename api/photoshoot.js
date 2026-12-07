@@ -1,8 +1,9 @@
 /**
  * Christmas photoshoot API.
  * GET  -> { provider, mode, needsSelfie, imagesPerRun, runsPerDay, styles }
- * POST -> runs one photoshoot. Stub mode: JSON { style } only (no selfie is sent or stored).
- *         Live mode (future provider): multipart with `style` and `image`.
+ * POST -> runs one photoshoot. Stub mode: JSON { style, output } only (no selfie is sent or stored).
+ *         output is "photos" (default) or "video".
+ *         Live mode (future provider): multipart with `style`, `output` and `image`.
  */
 const { STYLES, buildPrompt } = require("./_lib/styles");
 const { getProvider } = require("./_lib/providers");
@@ -52,6 +53,7 @@ module.exports = async function handler(req, res) {
       imagesPerRun: imagesPerRun(),
       runsPerDay: limitFor(provider.mode),
       styles: Object.values(STYLES).map((s) => ({ id: s.id, label: s.label })),
+      outputs: provider.outputs || ["photos"],
     });
     return;
   }
@@ -61,6 +63,7 @@ module.exports = async function handler(req, res) {
   }
 
   let style = "";
+  let outputType = "photos";
   let selfie = null;
   try {
     const body = await readBody(req);
@@ -68,6 +71,7 @@ module.exports = async function handler(req, res) {
     if (type.startsWith("multipart/form-data")) {
       const form = await new Response(body, { headers: { "content-type": type } }).formData();
       style = String(form.get("style") || "");
+      outputType = String(form.get("output") || "photos");
       const file = form.get("image");
       if (provider.needsSelfie && file && typeof file !== "string") {
         const mime = file.type || "image/jpeg";
@@ -81,6 +85,7 @@ module.exports = async function handler(req, res) {
     } else {
       const parsed = JSON.parse(body.toString("utf8") || "{}");
       style = String(parsed.style || "");
+      outputType = String(parsed.output || "photos");
     }
   } catch (err) {
     json(res, err.status || 400, { error: err.message || "Could not read the request." });
@@ -89,6 +94,15 @@ module.exports = async function handler(req, res) {
 
   if (!STYLES[style]) {
     json(res, 400, { error: "Pick one of the two styles." });
+    return;
+  }
+  if (outputType !== "photos" && outputType !== "video") {
+    json(res, 400, { error: "Pick photos or video." });
+    return;
+  }
+  const allowedOutputs = provider.outputs || ["photos"];
+  if (!allowedOutputs.includes(outputType)) {
+    json(res, 400, { error: "That output is not available yet." });
     return;
   }
   if (provider.needsSelfie && !selfie) {
@@ -110,10 +124,12 @@ module.exports = async function handler(req, res) {
   const count = imagesPerRun();
   try {
     const prompts = Array.from({ length: count }, (_, i) => buildPrompt(style, i));
-    const out = await provider.generate({ style, count, selfie, prompts });
+    const out = await provider.generate({ style, count, selfie, prompts, output: outputType });
     selfie = null;
-    if (!out || !Array.isArray(out.images) || !out.images.length) {
-      json(res, 502, { error: "No images came back. Nothing was faked; please try again later." });
+    const images = (out && out.images) || [];
+    const videos = (out && out.videos) || [];
+    if (outputType === "video" ? !videos.length : !images.length) {
+      json(res, 502, { error: "Nothing came back. Nothing was faked; please try again later." });
       return;
     }
     json(res, 200, {
@@ -121,8 +137,10 @@ module.exports = async function handler(req, res) {
       provider: provider.id,
       style,
       styleLabel: STYLES[style].label,
+      output: outputType,
       remaining: Math.max(0, rl.limit - rl.used),
-      images: out.images,
+      images,
+      videos,
     });
   } catch (err) {
     console.error("photoshoot provider error", provider.id, err && err.message);

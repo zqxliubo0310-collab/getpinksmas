@@ -23,6 +23,7 @@ shown back in the browser via an object URL; in stub mode it is never sent to th
 - `index.html`, `assets/ps/site.css`, `assets/ps/app.js` — the homepage (before/after slider, example pairs, generator flow).
 - `assets/img/examples/` — 4 fictional sample models × (selfie + 90s film portrait + tartan portrait), generated with an image model using each selfie as reference. Labeled as examples, not customer results.
 - `assets/img/photoshoot/` — the 8 generic STYLE SAMPLE images returned by the stub.
+- `assets/video/fireside-tartan-a.mp4` — one 6s web-compressed H.264 sample fireside clip (plus poster JPG). Shown on the homepage and returned when the stub generator is set to Video.
 
 ### Env vars
 | Var | Default | Meaning |
@@ -43,7 +44,7 @@ and drops the "style sample" labels. Update the privacy copy on the homepage at 
 
 ### Demand events
 Sent from the browser to Vercel Web Analytics custom events (`window.va("event", …)`) and to `/api/track`:
-`upload_selected`, `style_selected`, `generate_clicked`, `generate_result`, `sample_downloaded`, plus `compare_interacted` / `example_style_toggled` for the before/after slider.
+`upload_selected`, `style_selected`, `output_selected`, `generate_clicked`, `generate_result`, `sample_downloaded`, plus `compare_interacted` / `example_style_toggled` for the before/after slider. `generate_clicked` and `generate_result` include `output_type` (`photos` or `video`).
 Note: Web Analytics custom events are shown only on Vercel Pro/Enterprise; `/api/track` lines are in runtime logs
 (`"t":"photoshoot_event"`), which have short retention on Hobby.
 
